@@ -472,6 +472,8 @@
           quand le planning du jour annonce l'annulation (voir <a href="#planning">Mon planning</a>).</td></tr>
         <tr><td>MEP</td><td>Mise en place : seule, avant vol ou après vol (voir ci-dessous).</td></tr>
         <tr><td>CP / AS / ASP</td><td>Décrémente automatiquement le solde correspondant.</td></tr>
+        <tr><td>Temps alterné</td><td>Jour sans solde de ta formule (code <b>TA</b> du planning) : 0 PHV, rien n'est
+          retiré aux CP, mais il compte comme un CP pour les AS (voir <a href="#temps-alterne">Temps alterné</a>).</td></tr>
         <tr><td>CP EXCEPT</td><td>Congé exceptionnel prévu par l'accord d'entreprise : jour d'absence (0 PHV)
           qui ne retire rien aux CP, au CET, ni au bonus d'AS lié aux CP.</td></tr>
       </table>
@@ -683,6 +685,23 @@
     </div>
         </div>
     </div>
+    <div class="card" id="dda">
+      <h3>Envoyer tes désiderata (DDA)</h3>
+      <ul class="plain">
+        <li>Touche le rond <b>DDA</b> à côté du mois, puis sur le calendrier le <b>premier</b> et le <b>dernier</b>
+          jour (un seul appui pour un seul jour), puis <b>Continuer</b>.</li>
+        <li>L'e-mail au planning est préparé : objet, texte et adresse sont déjà remplis et modifiables.
+          <b>Envoyer</b> ouvre ta messagerie : c'est de là qu'il part.</li>
+        <li>De retour dans l'application, réponds <b>« Oui, il est envoyé »</b> : les jours demandés sont entourés
+          de <b>vert</b>. L'application ne peut pas vérifier seule que l'e-mail est parti.</li>
+        <li>Quand le planning a répondu, touche un de ces jours (ou <b>Réponse ?</b> sous le calendrier) :
+          <b>En totalité</b> (les jours deviennent « DDA OK », sur fond vert), <b>Partiellement</b> (touche les
+          jours refusés puis <b>Valider</b>) ou <b>Refusée</b> (la demande est supprimée).</li>
+        <li><b>Supprimer</b> efface la demande de l'Agenda ; aucun e-mail n'est envoyé au planning.</li>
+        <li>Avec <a href="#mon-agenda">Mon agenda</a>, ton calendrier affiche aussi « DDA Demandé », puis
+          « DDA OK ».</li>
+      </ul>
+    </div>
   </section>
 
   <!-- ============================================================ HDV -->
@@ -814,7 +833,8 @@
             en <b>rouge</b> est négatif : tu as posé plus que le quota.</p>
           <ul class="plain">
             <li>À côté du titre du semestre, <b>(17−3) 14</b> : les 17 jours d'AS + ASP du semestre, moins les 3
-              AS perdus à cause des CP et de la maladie (1 AS en moins pour 9 jours), soit 14 au total.</li>
+              AS perdus à cause des CP, de la maladie et du temps alterné (1 AS en moins pour 9 jours), soit 14 au
+              total.</li>
             <li>Ces 14 jours sont répartis à moitié entre <b>ton AS</b> (pilote) et l'<b>ASP</b> (planning) :
               7 et 7. Si le total est impair, le jour en plus revient au pilote.</li>
             <li><b>AS restant 5/7</b> : il te reste 5 AS sur les 7 de ta part (tu en as posé 2). <b>ASP restant 4/7</b> :
@@ -833,6 +853,24 @@
 
     <div class="tip warn"><b>⚠</b> Soldes <b>indicatifs</b> : ils dépendent de ce qui est saisi et
       importé. Seuls les compteurs officiels de la compagnie font foi.</div>
+    <div class="card" id="temps-alterne">
+      <h3>Temps alterné</h3>
+      <p>Si tu es à temps alterné, choisis ta formule dans <b>Réglages → Temps alterné</b>, pour l'année en cours ou la
+        suivante. Les jours <b>sans solde</b> comptent comme des CP pour le calcul de tes AS et ASP.</p>
+      <ul class="plain">
+        <li><b>92 %, 83 % ou 75 %</b> : choisis aussi les mois entiers sans solde (1, 2 ou 3 dans l'année).</li>
+        <li><b>23/30 ou 15/30</b> : 7 ou 15 jours sans solde chaque mois.</li>
+        <li>Les Réglages affichent aussitôt les AS et ASP de chaque semestre, avant tes CP et arrêts maladie. Par
+          exemple : <b>7 AS + 6 ASP</b> en 23/30, <b>4 AS + 3 ASP</b> en 15/30.</li>
+        <li>Les jours <b>TA</b> de tes plannings s'enregistrent en « Temps alterné ». Pour chaque mois, l'application
+          retient le plus grand nombre entre ces jours et ceux de ta formule : ils ne comptent pas deux fois.</li>
+        <li>Tes CP alloués ne changent pas. L'ASR, qui reprend le solde d'AS du semestre précédent, suit
+          automatiquement.</li>
+      </ul>
+      <p>Des jours TA importés avant cette mise à jour peuvent apparaître en « Activité sol » : change leur type dans
+        <a href="#activites">Activités</a>.</p>
+    </div>
+
     <div class="card">
       <h3>Le compte épargne temps (CET)</h3>
       <p>En bas de l'écran, la carte <b>Compte épargne temps (CET)</b> affiche tes deux soldes :
@@ -1180,6 +1218,7 @@
           simulateur et CEMPN.</li>
         <li><b>Planning 6 semaines</b> : les jours engagés, congés et repos, ainsi que les formations, simulateurs
           et CEMPN annoncés (« à confirmer » jusqu'au planning 4 jours).</li>
+        <li>Les jours <b>TA</b> (<a href="#temps-alterne">temps alterné</a>) des deux plannings.</li>
         <li>Un jour passé qui porte déjà un vol n'est <b>jamais écrasé</b> : tes heures réelles sont conservées.</li>
         <li>Un planning au nom d'un <b>autre trigramme</b> que celui de tes Réglages est refusé.</li>
       </ul>
@@ -1245,6 +1284,7 @@
           <h3>Ce qui est ajouté</h3>
           <ul class="plain">
             <li>Vols, PPV, fin de service, TSV max, mises en place, activités au sol et « BGA Engagé ».</li>
+            <li>Tes <a href="#dda">DDA</a> : « DDA Demandé » puis « DDA OK », sur la journée.</li>
             <li>Les repos, congés et vols annulés ne sont <b>pas</b> ajoutés.</li>
             <li>Les vols gardent les <b>horaires du planning</b>, même après la saisie de tes heures réelles.</li>
             <li><b>Collègues</b> : trigrammes, prénoms et occupants dans les événements, au choix.</li>
@@ -1266,7 +1306,8 @@
           <h3>Calendrier utilisé</h3>
           <ul class="plain">
             <li>iPhone et iPad : un calendrier <b>« ATI CREW »</b> dans iCloud, créé à la première mise à jour.
-              Android : l'agenda Google principal. <b>Choisir un autre calendrier</b> permet d'en changer.</li>
+              Android : l'agenda Google principal. <b>Choisir les calendriers</b> permet d'en prendre un autre, ou
+              plusieurs.</li>
             <li>Seuls les événements créés par ATI CREW sont modifiés. Si tu ajoutais déjà ton planning par un
               autre moyen, tu peux voir des doublons.</li>
             <li><b>Retirer le planning de l'agenda</b> supprime ces événements et arrête la mise à jour.</li>
@@ -1413,6 +1454,7 @@
           (voir <a href="#demarrer">Pour bien commencer</a>).</li>
         <li><b>Fonction</b> — CDB ou OPL, pour identifier ton équipage à l'import du planning.</li>
         <li><b>Avion</b> — Beluga XL (par défaut) ou Beluga ST, écrit dans la case <i>Aircraft</i> du carnet de vol.</li>
+        <li><b>Temps alterné</b> — ta formule de l'année (voir <a href="#temps-alterne">Temps alterné</a>).</li>
         <li><b>Carnet de vol</b> — tes qualifications (SEP, MEP, FI / FE) : dès qu'une est cochée, le bouton
           d'ajout d'un vol hors ATI apparaît.</li>
         <li><b>Mes collègues</b> — ta liste personnelle et ta fiche dans l'annuaire (voir
